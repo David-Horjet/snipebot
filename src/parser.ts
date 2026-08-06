@@ -161,7 +161,10 @@ function decodeInstructions(tx: VersionedTransactionResponse): {
     // Inner instructions for this top-level index, in order.
     const innerGroup = tx.meta?.innerInstructions?.find((g) => g.index === i);
     if (!innerGroup) continue;
-    for (const ii of innerGroup.instructions) {
+    for (const raw of innerGroup.instructions) {
+      // `stackHeight` is present on the wire but absent from the CompiledInstruction
+      // type in some @solana/web3.js versions.
+      const ii = raw as typeof raw & { stackHeight?: number };
       const ipid = at(ii.programIdIndex);
       const data = typeof ii.data === "string" ? bs58Decode(ii.data) : new Uint8Array();
       ixs.push({

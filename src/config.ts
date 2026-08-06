@@ -56,7 +56,10 @@ export const CONFIG = {
   TX_FETCH_MAX_ATTEMPTS: Math.round(num("TX_FETCH_MAX_ATTEMPTS", 12)),
   TX_FETCH_RETRY_DELAY_MS: Math.round(num("TX_FETCH_RETRY_DELAY_MS", 120)),
 
-  JUPITER_API: (process.env.JUPITER_API || "https://quote-api.jup.ag/v6").replace(/\/+$/, ""),
+  // Free, keyless Jupiter tier. Use https://api.jup.ag/swap/v1 with JUPITER_API_KEY
+  // if you have a paid plan (higher rate limits = more quote attempts per second).
+  JUPITER_API: (process.env.JUPITER_API || "https://lite-api.jup.ag/swap/v1").replace(/\/+$/, ""),
+  JUPITER_API_KEY: (process.env.JUPITER_API_KEY || "").trim(),
 
   LAUNCH_DUMP_FILE: process.env.LAUNCH_DUMP_FILE || "launch.json",
 

@@ -34,6 +34,11 @@ interface JupSwapResponse {
   lastValidBlockHeight?: number;
 }
 
+/** Only the paid tier needs a key; the default lite endpoint is keyless. */
+const JUP_HEADERS: Record<string, string> = CONFIG.JUPITER_API_KEY
+  ? { "x-api-key": CONFIG.JUPITER_API_KEY }
+  : {};
+
 /* ------------------------------------------------------------------ */
 /* quote                                                               */
 /* ------------------------------------------------------------------ */
@@ -59,7 +64,10 @@ async function getQuote(mint: string): Promise<JupQuote> {
 
   for (let attempt = 1; attempt <= CONFIG.QUOTE_MAX_ATTEMPTS; attempt++) {
     try {
-      const q = await fetchJson<JupQuote>(url, { timeoutMs: 2500 });
+      const q = await fetchJson<JupQuote>(url, {
+        timeoutMs: 2500,
+        headers: JUP_HEADERS,
+      });
       if (q && q.outAmount && BigInt(q.outAmount) > 0n) {
         const venue = q.routePlan?.[0]?.swapInfo?.label ?? "unknown";
         log.ok(
@@ -100,7 +108,7 @@ async function buildSwapTx(quote: JupQuote): Promise<VersionedTransaction> {
 
   const res = await fetchJson<JupSwapResponse>(`${CONFIG.JUPITER_API}/swap`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...JUP_HEADERS },
     body: JSON.stringify(body),
     timeoutMs: 4000,
   });
