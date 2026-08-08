@@ -15,7 +15,7 @@ async function main(): Promise<void> {
   log.info(`Buy amount:      ${CONFIG.BUY_AMOUNT_SOL} SOL`);
   log.info(`Slippage:        ${CONFIG.SLIPPAGE_BPS} bps (${CONFIG.SLIPPAGE_BPS / 100}%)`);
   log.info(`Priority fee:    ${CONFIG.PRIORITY_FEE_MICROLAMPORTS} µlamports/CU`);
-  log.info(`Compute limit:   ${CONFIG.COMPUTE_UNIT_LIMIT} CU`);
+  log.info(`Compute limit:   ${CONFIG.COMPUTE_UNIT_LIMIT} CU`); 
   log.info(`Dump file:       ${CONFIG.LAUNCH_DUMP_FILE}`);
   if (CONFIG.DRY_RUN) log.warn("DRY_RUN is enabled — no transactions will be sent.");
 
