@@ -9,7 +9,7 @@ const BANNER = `
 └──────────────────────────────────────────────┘`;
 
 async function main(): Promise<void> {
-  console.log(BANNER);
+  console.log(BANNER); 
 
   log.info(`Watched wallet:  ${CONFIG.WATCHED_WALLET_STR}`);
   log.info(`Buy amount:      ${CONFIG.BUY_AMOUNT_SOL} SOL`);
