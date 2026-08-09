@@ -1,7 +1,7 @@
 import { CONFIG } from "./config.js";
 import { preflightWallet, connection } from "./wallet.js";
 import { startWatching, stopWatching } from "./watcher.js";
-import { log } from "./utils.js";
+import { log } from "./utils.js"; 
 
 const BANNER = `
 ┌──────────────────────────────────────────────┐
