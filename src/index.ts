@@ -11,7 +11,7 @@ const BANNER = `
 async function main(): Promise<void> {
   console.log(BANNER); 
 
-  log.info(`Watched wallet:  ${CONFIG.WATCHED_WALLET_STR}`); 
+  log.info(`Watched wallet:  ${CONFIG.WATCHED_WALLET_STR}`);  
   log.info(`Buy amount:      ${CONFIG.BUY_AMOUNT_SOL} SOL`);
   log.info(`Slippage:        ${CONFIG.SLIPPAGE_BPS} bps (${CONFIG.SLIPPAGE_BPS / 100}%)`);
   log.info(`Priority fee:    ${CONFIG.PRIORITY_FEE_MICROLAMPORTS} µlamports/CU`);
