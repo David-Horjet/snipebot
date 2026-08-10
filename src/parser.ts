@@ -301,7 +301,7 @@ export function classify(
   let score = 0;
 
   // 1. Did this tx create a mint? Strongest single signal.
-  if (createdMints.length > 0) {
+  if (createdMints.length > 0) { 
     score += 0.55;
     reasons.push(`new mint(s) created: ${createdMints.join(", ")}`);
   }
