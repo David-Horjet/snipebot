@@ -293,7 +293,7 @@ function guessPool(
 
 export function classify(
   tx: VersionedTransactionResponse,
-  ixs: DecodedIx[],
+  ixs: DecodedIx[], 
   logs: string[],
   createdMints: string[]
 ): LaunchInfo {
