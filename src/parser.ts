@@ -292,7 +292,7 @@ function guessPool(
 }
 
 export function classify(
-  tx: VersionedTransactionResponse,
+  tx: VersionedTransactionResponse, 
   ixs: DecodedIx[],  
   logs: string[],
   createdMints: string[]
