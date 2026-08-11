@@ -296,7 +296,7 @@ export function classify(
   ixs: DecodedIx[],  
   logs: string[],
   createdMints: string[]
-): LaunchInfo {
+): LaunchInfo { 
   const reasons: string[] = []; 
   let score = 0; 
 
