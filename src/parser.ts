@@ -298,7 +298,7 @@ export function classify(
   createdMints: string[]
 ): LaunchInfo {
   const reasons: string[] = [];
-  let score = 0;
+  let score = 0; 
 
   // 1. Did this tx create a mint? Strongest single signal.
   if (createdMints.length > 0) { 
