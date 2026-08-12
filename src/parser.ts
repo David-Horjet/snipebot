@@ -294,7 +294,7 @@ function guessPool(
 export function classify(
   tx: VersionedTransactionResponse, 
   ixs: DecodedIx[],  
-  logs: string[],
+  logs: string[], 
   createdMints: string[]
 ): LaunchInfo { 
   const reasons: string[] = [];   
